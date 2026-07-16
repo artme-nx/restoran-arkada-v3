@@ -260,7 +260,7 @@ export default function Home() {
             <div className="reveal mb-6">
               <div className="text-label mb-2" style={{ color: "var(--azure)" }}>Rezervacije</div>
               <p style={{ color: "var(--muted-foreground)" }}>Stol rezervirajte pozivom ili mailom.</p>
-              <a href="tel:+385987573934" className="font-display text-2xl mt-1 inline-block" style={{ color: "var(--azure)" }}>
+              <a href="tel:+38598757394" className="font-display text-2xl mt-1 inline-block" style={{ color: "var(--azure)" }}>
                 +385 98 757 394
               </a>
               <p className="mt-1">
@@ -282,7 +282,7 @@ export default function Home() {
             </div>
 
             <a
-              href="tel:+385987573934"
+              href="tel:+38598757394"
               className="reveal inline-block rounded-full px-8 py-4 text-[0.8rem] uppercase tracking-[0.12em] font-medium"
               style={{ background: "var(--azure)", color: "var(--background)" }}
             >
@@ -324,7 +324,7 @@ export default function Home() {
             <div>
               <h4 className="text-label mb-5" style={{ color: "var(--azure)" }}>Kontakt</h4>
               <div className="flex flex-col gap-2.5 text-sm" style={{ color: "rgba(246,242,232,0.7)" }}>
-                <a href="tel:+385987573934" className="font-display text-lg" style={{ color: "var(--background)" }}>+385 98 757 394</a>
+                <a href="tel:+38598757394" className="font-display text-lg" style={{ color: "var(--background)" }}>+385 98 757 394</a>
                 <a href="mailto:arkada@zd.t-com.hr" className="hover:text-[var(--azure)]">arkada@zd.t-com.hr</a>
                 <p>Šetalište Dražice 3, Biograd na Moru</p>
               </div>
