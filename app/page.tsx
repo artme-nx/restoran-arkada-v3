@@ -1,23 +1,26 @@
 import { SiteHeader } from "@/components/site-header";
 import { RevealInit } from "@/components/reveal-init";
 
+// Stvarne fotke lokala (GBP). Eksterijer nosi natpis „ARKADA RESTAURANT" (identitet).
+// Jela se poklapaju s GBP jelovnikom/tagovima. basePath prefiks (plain img).
+const B = "/restoran-arkada-v3/img";
 const IMG = {
-  hero: "https://images.unsplash.com/photo-1778694276945-a3ee92331709",
-  terraceNight: "https://images.unsplash.com/photo-1712766489415-fb9dca0d0030",
-  coastTurquoise: "https://images.unsplash.com/photo-1679245831612-6e3102303f2f",
-  palm: "https://images.unsplash.com/photo-1636792557652-5e9396af16e5",
-  wineSunset: "https://images.unsplash.com/photo-1620650135353-5d0cb004bf85",
-  charcuterie: "https://images.unsplash.com/photo-1773517906154-f98ddb122263",
-  platterHands: "https://images.unsplash.com/photo-1695605302301-12249a891fb5",
-  octopusCoals: "https://images.unsplash.com/photo-1764397514323-e2fbf55e3091",
-  octopusPlated: "https://images.unsplash.com/photo-1764397514747-8272f2da3f36",
-  paella: "https://images.unsplash.com/photo-1763647738062-d83e44328a6f",
-  steakGrill: "https://images.unsplash.com/photo-1759382904778-6994716b1aa1",
-  dessert: "https://images.unsplash.com/photo-1641262008864-c877e109afb4",
+  hero: `${B}/arkada-eksterijer-natpis.webp`,
+  terraceNight: `${B}/arkada-terasa.webp`,
+  coastTurquoise: `${B}/arkada-riba-plata.webp`,
+  palm: `${B}/arkada-terasa.webp`,
+  wineSunset: `${B}/arkada-srdele.webp`,
+  charcuterie: `${B}/arkada-riblja-plata.webp`,
+  platterHands: `${B}/arkada-mjesano-pomfrit.webp`,
+  octopusCoals: `${B}/arkada-lignje.webp`,
+  octopusPlated: `${B}/arkada-riba-plata.webp`,
+  paella: `${B}/arkada-crni-rizoto.webp`,
+  steakGrill: `${B}/arkada-grill-njoki.webp`,
+  dessert: `${B}/arkada-terasa.webp`,
 };
 
-function img(url: string, w: number, q = 80) {
-  return `${url}?auto=format&fit=crop&w=${w}&q=${q}`;
+function img(url: string, _w?: number, _q?: number) {
+  return url;
 }
 
 const MENU = [
@@ -60,13 +63,13 @@ const MENU = [
 ];
 
 const GALLERY = [
-  { src: IMG.coastTurquoise, alt: "Kristalno čisto more kraj Biograda na Moru", tall: true },
-  { src: IMG.palm, alt: "Palma obasjana suncem uz obalu" },
-  { src: IMG.octopusCoals, alt: "Hobotnica na žaru iznad žara" },
-  { src: IMG.terraceNight, alt: "Terasa restorana navečer, uz svjetla", wide: true },
-  { src: IMG.wineSunset, alt: "Čaša vina uz zalazak sunca nad morem" },
-  { src: IMG.platterHands, alt: "Konobar donosi platu s pršutom i sirom" },
-  { src: IMG.octopusPlated, alt: "Poslužena hobotnica sa začinskim biljem", wide: true },
+  { src: IMG.coastTurquoise, alt: "Riblja plata restorana Arkada", tall: true },
+  { src: IMG.hero, alt: "Restoran Arkada — ulaz na Šetalištu Dražice" },
+  { src: IMG.octopusCoals, alt: "Lignje s roštilja" },
+  { src: IMG.terraceNight, alt: "Terasa restorana Arkada", wide: true },
+  { src: IMG.wineSunset, alt: "Srdele s gradela" },
+  { src: IMG.platterHands, alt: "Miješano meso s pomfritom" },
+  { src: IMG.octopusPlated, alt: "Cijela riba s gradela na plati", wide: true },
 ];
 
 export default function Home() {
@@ -81,7 +84,7 @@ export default function Home() {
           <img
             id="heroImg"
             src={img(IMG.hero, 1900)}
-            alt="Stol na terasi restorana Arkada uz zalazak sunca nad morem"
+            alt="Restoran Arkada — ulaz s natpisom na Šetalištu Dražice u Biogradu na Moru"
             className="h-full w-full object-cover scale-[1.14] will-change-transform"
           />
           <div className="absolute inset-0" style={{ background: "var(--hero-vignette)" }} />
@@ -96,10 +99,10 @@ export default function Home() {
             className="font-display reveal max-w-[18ch]"
             style={{ fontSize: "var(--hero-title-size)", lineHeight: "var(--hero-title-leading)", color: "var(--background)" }}
           >
-            Terasa na rivi gdje se <em className="italic" style={{ color: "var(--sand-300, #EEE3CB)" }}>sunce</em> spušta u more.
+            Riba, škampi i <em className="italic" style={{ color: "var(--sand-300, #EEE3CB)" }}>gradela</em> uz more.
           </h1>
           <p className="reveal mt-6 max-w-[44ch] text-[1.05rem]" style={{ color: "rgba(246,242,232,0.82)" }}>
-            Obiteljski restoran na biogradskoj rivi — svježa jadranska riba, škampi i gradela, poslužena na terasi tik uz vodu, otkad 1972.
+            Obiteljski restoran na Šetalištu Dražice u Biogradu — svježa jadranska riba, škampi, riblje i mesne plate s gradela, na terasi uz more.
           </p>
           <div className="reveal mt-9 flex flex-wrap items-center gap-4">
             <a
@@ -124,20 +127,20 @@ export default function Home() {
       <div className="border-b" style={{ background: "var(--card)", borderColor: "var(--surface-line)" }}>
         <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-14 px-6 py-8 text-center">
           <div>
-            <div className="font-display text-4xl" data-count="4.2" data-dec="1" style={{ color: "var(--foreground)" }}>
-              4.2
+            <div className="font-display text-4xl" data-count="4.6" data-dec="1" style={{ color: "var(--foreground)" }}>
+              4.6
             </div>
-            <div className="text-label mt-1" style={{ color: "var(--muted-foreground)" }}>★ TripAdvisor ocjena</div>
+            <div className="text-label mt-1" style={{ color: "var(--muted-foreground)" }}>★ Google ocjena</div>
           </div>
           <div>
-            <div className="font-display text-4xl" data-count="129" data-suffix="+" style={{ color: "var(--foreground)" }}>
-              129+
+            <div className="font-display text-4xl" data-count="842" style={{ color: "var(--foreground)" }}>
+              842
             </div>
             <div className="text-label mt-1" style={{ color: "var(--muted-foreground)" }}>Recenzija</div>
           </div>
           <div>
-            <div className="font-display text-4xl" style={{ color: "var(--foreground)" }}>1972.</div>
-            <div className="text-label mt-1" style={{ color: "var(--muted-foreground)" }}>Na rivi, od tada</div>
+            <div className="font-display text-4xl" style={{ color: "var(--foreground)" }}>15–40 €</div>
+            <div className="text-label mt-1" style={{ color: "var(--muted-foreground)" }}>po osobi</div>
           </div>
         </div>
       </div>
@@ -207,7 +210,7 @@ export default function Home() {
               Četiri generacije uz <em className="italic" style={{ color: "var(--azure)" }}>istu obalu</em>
             </h2>
             <p className="reveal mb-4 max-w-[46ch]" style={{ color: "var(--muted-foreground)" }}>
-              Arkada je otvorena 1972. na šetalištu Dražice, tik uz more, u srcu Biograda na Moru — nekadašnjeg kraljevskog grada. Od prvog dana ista obitelj vodi kuhinju i terasu, iz naraštaja u naraštaj.
+              Arkada je obiteljski restoran na Šetalištu Dražice, tik uz more, u Biogradu na Moru — nekadašnjem kraljevskom gradu. Na jelovniku su svježa jadranska riba, plodovi mora i jela s gradela, poslužena na terasi uz vodu.
             </p>
             <p className="reveal mb-4 max-w-[46ch]" style={{ color: "var(--muted-foreground)" }}>
               Ribu kupujemo svako jutro na ribarnici, meso biramo za goste koji vole gradelu, a palme i lovor oko terase rastu s nama već pola stoljeća. Recepti se prenose s koljena na koljeno — jednostavni, pošteni, bez žurbe.
@@ -273,7 +276,7 @@ export default function Home() {
             <div className="reveal mb-8">
               <div className="text-label mb-2" style={{ color: "var(--azure)" }}>Radno vrijeme</div>
               <div className="flex justify-between max-w-[280px] border-b border-dotted py-1.5" style={{ borderColor: "var(--surface-line)", color: "var(--foreground)" }}>
-                <span>Utorak – Nedjelja</span><span>11:00 – 23:00</span>
+                <span>Utorak – Nedjelja</span><span>10:00 – 23:00</span>
               </div>
               <div className="flex justify-between max-w-[280px] border-b border-dotted py-1.5" style={{ borderColor: "var(--surface-line)", color: "var(--foreground)" }}>
                 <span>Ponedjeljak</span><span>zatvoreno</span>
@@ -309,7 +312,7 @@ export default function Home() {
                 Ark<span style={{ color: "var(--azure)" }}>a</span>da
               </div>
               <p className="max-w-[34ch] text-sm" style={{ color: "rgba(246,242,232,0.7)" }}>
-                Obiteljski restoran na biogradskoj rivi, tik uz more. Svježa jadranska riba, plodovi mora i gradela, od 1972.
+                Obiteljski restoran na Šetalištu Dražice, tik uz more. Svježa jadranska riba, plodovi mora i jela s gradela.
               </p>
             </div>
             <div>
@@ -335,7 +338,7 @@ export default function Home() {
             style={{ borderColor: "rgba(246,242,232,0.15)", color: "rgba(246,242,232,0.6)" }}
           >
             <span>© 2026 Restoran Arkada · Biograd na Moru</span>
-            <span>4.2 ★ TripAdvisor · 129+ recenzija</span>
+            <span>4.6 ★ Google · 842 recenzije</span>
           </div>
         </div>
       </footer>

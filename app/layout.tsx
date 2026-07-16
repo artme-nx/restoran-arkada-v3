@@ -18,7 +18,7 @@ const publicSans = Public_Sans({
 export const metadata: Metadata = {
   title: "Restoran Arkada — Biograd na Moru | Riva, riba i pogled na more",
   description:
-    "Restoran Arkada u Biogradu na Moru — obiteljski restoran na rivi od 1972. Svježa jadranska riba, škampi i gradela, terasa pod palmama uz samo more. Rezervirajte stol.",
+    "Restoran Arkada u Biogradu na Moru, na Šetalištu Dražice 3 uz more. Svježa jadranska riba, plodovi mora, riblje i mesne plate s gradela. Ocjena 4,6/5 na Googleu (842 recenzije). Uto–ned 10:00–23:00.",
 };
 
 export default function RootLayout({
@@ -32,6 +32,32 @@ export default function RootLayout({
       className={`${spectral.variable} ${publicSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Restaurant",
+              name: "Restoran Arkada",
+              description:
+                "Obiteljski restoran uz more na Šetalištu Dražice u Biogradu na Moru. Svježa jadranska riba, plodovi mora, riblje i mesne plate s gradela.",
+              servesCuisine: ["Mediteranska", "Riba i plodovi mora", "Dalmatinska", "Roštilj"],
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "Šetalište Dražice 3",
+                addressLocality: "Biograd na Moru",
+                postalCode: "23210",
+                addressRegion: "Zadarska županija",
+                addressCountry: "HR",
+              },
+              telephone: "+38598757394",
+              url: "https://artme-nx.github.io/restoran-arkada-v3/",
+              priceRange: "€€",
+              acceptsReservations: "True",
+              openingHours: "Tu-Su 10:00-23:00",
+            }),
+          }}
+        />
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
